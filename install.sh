@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs Apex Clicker Ultimate with its menu entry and icons.
+# Installs Morfid with its menu entry and icons.
 #   ./install.sh            -> per-user install (~/.local), no sudo needed
 #   ./install.sh --system   -> system-wide install (/usr/local), uses sudo
 set -e
@@ -19,20 +19,20 @@ echo "==> Building release binary"
 cargo build --release
 
 echo "==> Installing binary to $BIN"
-$SUDO install -Dm755 target/release/apex-clicker-ultimate "$BIN/apex-clicker-ultimate"
+$SUDO install -Dm755 target/release/morfid "$BIN/morfid"
 
 echo "==> Installing icons"
 for s in 16 24 32 48 64 128 256 512; do
     $SUDO install -Dm644 "assets/icons/${s}x${s}.png" \
-        "$SHARE/icons/hicolor/${s}x${s}/apps/apex-clicker-ultimate.png"
+        "$SHARE/icons/hicolor/${s}x${s}/apps/morfid.png"
 done
-$SUDO install -Dm644 assets/apex-clicker-ultimate.svg \
-    "$SHARE/icons/hicolor/scalable/apps/apex-clicker-ultimate.svg"
+$SUDO install -Dm644 assets/morfid.svg \
+    "$SHARE/icons/hicolor/scalable/apps/morfid.svg"
 
 echo "==> Installing menu entry"
 TMP="$(mktemp)"
-sed "s|@EXEC@|$BIN/apex-clicker-ultimate|" packaging/apex-clicker-ultimate.desktop > "$TMP"
-$SUDO install -Dm644 "$TMP" "$SHARE/applications/apex-clicker-ultimate.desktop"
+sed "s|@EXEC@|$BIN/morfid|" packaging/morfid.desktop > "$TMP"
+$SUDO install -Dm644 "$TMP" "$SHARE/applications/morfid.desktop"
 rm -f "$TMP"
 
 echo "==> Refreshing caches"
@@ -43,5 +43,5 @@ command -v update-desktop-database >/dev/null 2>&1 && \
 command -v kbuildsycoca6 >/dev/null 2>&1 && kbuildsycoca6 >/dev/null 2>&1 || true
 command -v kbuildsycoca5 >/dev/null 2>&1 && kbuildsycoca5 >/dev/null 2>&1 || true
 
-echo "Done. Look for 'Apex Clicker Ultimate' in your app menu."
+echo "Done. Look for 'Morfid' in your app menu."
 echo "If it doesn't show up yet, log out and back in."

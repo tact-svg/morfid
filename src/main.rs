@@ -31,8 +31,8 @@ fn main() -> eframe::Result<()> {
     let mut viewport = egui::ViewportBuilder::default()
         .with_inner_size([460.0, 700.0])
         .with_min_inner_size([420.0, 520.0])
-        .with_app_id("apex-clicker-ultimate")
-        .with_title("Apex Clicker Ultimate");
+        .with_app_id("morfid")
+        .with_title("Morfid");
     if let Some(icon) = load_icon() {
         viewport = viewport.with_icon(icon);
     }
@@ -43,11 +43,11 @@ fn main() -> eframe::Result<()> {
 
     let sh = shared.clone();
     let result = eframe::run_native(
-        "Apex Clicker Ultimate",
+        "Morfid",
         options,
         Box::new(move |cc| {
             cc.egui_ctx.set_visuals(egui::Visuals::dark());
-            Ok(Box::new(ui::ApexApp::new(sh)))
+            Ok(Box::new(ui::MorfidApp::new(sh)))
         }),
     );
 

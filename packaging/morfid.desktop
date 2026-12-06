@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Apex Clicker Ultimate
+Name=Morfid
 GenericName=Auto Clicker
 Comment=Auto clicker for X11 and Wayland
 Exec="@EXEC@"
-Icon=apex-clicker-ultimate
+Icon=morfid
 Terminal=false
 Categories=Utility;
 Keywords=autoclicker;auto clicker;clicker;mouse;click;macro;
-StartupWMClass=apex-clicker-ultimate
+StartupWMClass=morfid

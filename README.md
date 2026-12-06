@@ -1,4 +1,4 @@
-# Morfid Clicker Ultimate
+# Morfid
 
 An OP Auto Clicker-style auto clicker for Linux, written in Rust, with a GUI.
 Works on **X11 and Wayland** because it operates below the display server:
@@ -8,7 +8,7 @@ Works on **X11 and Wayland** because it operates below the display server:
 
 ## Features
 
-| OP Auto Clicker feature | Morfid  Clicker Ultimate |
+| OP Auto Clicker feature | Morfid |
 |---|---|
 | Click interval (h / m / s / ms) | yes |
 | Random interval offset | yes (± ms) |
@@ -18,7 +18,7 @@ Works on **X11 and Wayland** because it operates below the display server:
 | Repeat N times / until stopped | yes |
 | Current cursor location / fixed location | yes (+ optional ± pixel jitter) |
 | Configurable start/stop hotkey | yes (press-to-bind, toggle or hold mode) |
-| Settings remembered | yes (`~/.config/apex-clicker-ultimate/config.json`) |
+| Settings remembered | yes (`~/.config/morfid/config.json`) |
 
 ## Build
 
@@ -26,7 +26,7 @@ Requires a recent stable Rust toolchain (https://rustup.rs).
 
 ```sh
 cargo build --release
-./target/release/apex-clicker-ultimate
+./target/release/morfid
 ```
 
 On some distros eframe needs these system packages: `libxkbcommon-dev`,
@@ -52,7 +52,7 @@ Both uinput (clicking) and evdev (hotkey) need device access:
 ```sh
 sudo modprobe uinput
 echo uinput | sudo tee /etc/modules-load.d/uinput.conf
-sudo cp packaging/99-apex-clicker-uinput.rules /etc/udev/rules.d/
+sudo cp packaging/99-morfid-uinput.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger
 sudo usermod -aG input "$USER"
 ```

@@ -7,14 +7,14 @@ use std::sync::Arc;
 use std::thread;
 use std::time::{Duration, Instant};
 
-pub struct ApexApp {
+pub struct MorfidApp {
     shared: Arc<Shared>,
     last_seen: Config,
     last_saved: Config,
     changed_at: Instant,
 }
 
-impl ApexApp {
+impl MorfidApp {
     pub fn new(shared: Arc<Shared>) -> Self {
         let cfg = shared.config.lock().unwrap().clone();
         Self {
@@ -26,7 +26,7 @@ impl ApexApp {
     }
 }
 
-impl eframe::App for ApexApp {
+impl eframe::App for MorfidApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         ctx.request_repaint_after(Duration::from_millis(100));
 
@@ -39,7 +39,7 @@ impl eframe::App for ApexApp {
 
         egui::CentralPanel::default().show(ctx, |ui| {
             egui::ScrollArea::vertical().show(ui, |ui| {
-                ui.heading("Apex Clicker Ultimate");
+                ui.heading("Morfid");
                 ui.label(
                     RichText::new(format!("Session: {session}  |  backend: uinput + evdev"))
                         .small()

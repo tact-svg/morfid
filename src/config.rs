@@ -128,7 +128,7 @@ impl Config {
 }
 
 fn path() -> Option<PathBuf> {
-    Some(dirs::config_dir()?.join("apex-clicker-ultimate").join("config.json"))
+    Some(dirs::config_dir()?.join("morfid").join("config.json"))
 }
 
 pub fn load() -> Config {

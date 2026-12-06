@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apex Clicker Ultimate: auto clicker for Linux (X11 and Wayland)</title>
+<title>Morfid: auto clicker for Linux (X11 and Wayland)</title>
 <meta name="description" content="A free auto clicker for Linux that works on both X11 and Wayland. Adjustable intervals, click types, fixed positions and a global hotkey.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -66,12 +66,12 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;colo
 
 <header class="hero" id="hero">
   <div class="hero-inner">
-    <img src="icon-256.png" alt="Apex Clicker Ultimate icon: a mouse cursor over click ripples" width="96" height="96">
-    <h1>Apex Clicker Ultimate</h1>
+    <img src="icon-256.png" alt="Morfid icon: a mouse cursor over click ripples" width="96" height="96">
+    <h1>Morfid</h1>
     <p class="lead">A free auto clicker for Linux that works on both X11 and Wayland.</p>
     <div class="btns">
-      <a class="btn primary" href="https://github.com/tact-svg/apex-clicker-ultimate/releases/latest/download/apex-clicker-ultimate-linux-x86_64.tar.gz">Download for Linux (x86_64)</a>
-      <a class="btn ghost" href="https://github.com/tact-svg/apex-clicker-ultimate">View on GitHub</a>
+      <a class="btn primary" href="https://github.com/tact-svg/morfid/releases/latest/download/morfid-linux-x86_64.tar.gz">Download for Linux (x86_64)</a>
+      <a class="btn ghost" href="https://github.com/tact-svg/morfid">View on GitHub</a>
     </div>
     <p class="note">Free and open source under the MIT license.</p>
   </div>
@@ -81,7 +81,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;colo
 <main class="wrap">
   <section>
     <h2>What it does</h2>
-    <p>Set how often to click and where, press a hotkey, and Apex Clicker Ultimate does the rest. It covers the same options as OP Auto Clicker, plus a few extras.</p>
+    <p>Set how often to click and where, press a hotkey, and Morfid does the rest. It covers the same options as OP Auto Clicker, plus a few extras.</p>
     <dl>
       <div class="row"><dt>Exact intervals</dt><dd>Hours, minutes, seconds and milliseconds, with an optional random offset so clicks are not perfectly regular.</dd></div>
       <div class="row"><dt>Any button, any click</dt><dd>Left, middle or right button. Single, double or triple clicks.</dd></div>
@@ -95,7 +95,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;colo
 
   <section>
     <h2>Why it works on Wayland</h2>
-    <p>Wayland does not let apps fake clicks or listen for global hotkeys the way X11 does. Apex Clicker Ultimate works below the display server instead. It sends clicks through a virtual mouse on <code>/dev/uinput</code> and reads the hotkey straight from your keyboard device. The same code runs on GNOME, KDE, XFCE, Sway, Hyprland and others, on X11 or Wayland.</p>
+    <p>Wayland does not let apps fake clicks or listen for global hotkeys the way X11 does. Morfid works below the display server instead. It sends clicks through a virtual mouse on <code>/dev/uinput</code> and reads the hotkey straight from your keyboard device. The same code runs on GNOME, KDE, XFCE, Sway, Hyprland and others, on X11 or Wayland.</p>
   </section>
 
   <section id="install">
@@ -103,24 +103,24 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;colo
     <ol>
       <li><strong>Download and unpack</strong>
         Get the file from the button above, then run:
-        <pre>tar xzf apex-clicker-ultimate-linux-x86_64.tar.gz</pre>
+        <pre>tar xzf morfid-linux-x86_64.tar.gz</pre>
       </li>
       <li><strong>Allow access to input devices (one time)</strong>
         Clicking and the hotkey need permission to use <code>/dev/uinput</code> and your keyboard. Then log out and back in.
         <pre>sudo modprobe uinput
 echo uinput | sudo tee /etc/modules-load.d/uinput.conf
-echo 'KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' | sudo tee /etc/udev/rules.d/99-apex-clicker-uinput.rules
+echo 'KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' | sudo tee /etc/udev/rules.d/99-morfid-uinput.rules
 sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger
 sudo usermod -aG input $USER</pre>
       </li>
       <li><strong>Run it</strong>
-        <pre>./apex-clicker-ultimate</pre>
+        <pre>./morfid</pre>
       </li>
     </ol>
     <p class="callout">Joining the <code>input</code> group lets any program you run read keyboard input, so only do this on a computer you trust.</p>
     <p>Prefer to build it yourself? Install Rust, then clone the repository and run <code>./install.sh</code>. It builds the app and adds it to your application menu with its icon.</p>
-    <pre>git clone https://github.com/tact-svg/apex-clicker-ultimate.git
-cd apex-clicker-ultimate
+    <pre>git clone https://github.com/tact-svg/morfid.git
+cd morfid
 ./install.sh</pre>
   </section>
 
@@ -130,7 +130,7 @@ cd apex-clicker-ultimate
   </section>
 
   <footer>
-    Apex Clicker Ultimate is MIT licensed. <a href="https://github.com/tact-svg/apex-clicker-ultimate/issues">Report a problem</a> or <a href="https://github.com/tact-svg/apex-clicker-ultimate">read the source</a>.
+    Morfid is MIT licensed. <a href="https://github.com/tact-svg/morfid/issues">Report a problem</a> or <a href="https://github.com/tact-svg/morfid">read the source</a>.
   </footer>
 </main>
 

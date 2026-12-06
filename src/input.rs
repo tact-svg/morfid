@@ -41,7 +41,7 @@ impl VirtualMouse {
         let abs_y = UinputAbsSetup::new(AbsoluteAxisType::ABS_Y, AbsInfo::new(0, 0, ABS_MAX, 0, 0, 0));
 
         let dev = VirtualDeviceBuilder::new()?
-            .name("Apex Clicker Ultimate Virtual Mouse")
+            .name("Morfid Virtual Mouse")
             .with_keys(&keys)?
             .with_relative_axes(&rel)?
             .with_absolute_axis(&abs_x)?

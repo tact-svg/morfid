@@ -14,11 +14,11 @@ else
     SUDO=""
 fi
 
-$SUDO rm -f "$BIN/apex-clicker-ultimate"
-$SUDO rm -f "$SHARE/applications/apex-clicker-ultimate.desktop"
-$SUDO rm -f "$SHARE/icons/hicolor/scalable/apps/apex-clicker-ultimate.svg"
+$SUDO rm -f "$BIN/morfid"
+$SUDO rm -f "$SHARE/applications/morfid.desktop"
+$SUDO rm -f "$SHARE/icons/hicolor/scalable/apps/morfid.svg"
 for s in 16 24 32 48 64 128 256 512; do
-    $SUDO rm -f "$SHARE/icons/hicolor/${s}x${s}/apps/apex-clicker-ultimate.png"
+    $SUDO rm -f "$SHARE/icons/hicolor/${s}x${s}/apps/morfid.png"
 done
 
 command -v gtk-update-icon-cache >/dev/null 2>&1 && \
@@ -26,4 +26,4 @@ command -v gtk-update-icon-cache >/dev/null 2>&1 && \
 command -v update-desktop-database >/dev/null 2>&1 && \
     $SUDO update-desktop-database "$SHARE/applications" >/dev/null 2>&1 || true
 
-echo "Uninstalled. Your settings in ~/.config/apex-clicker-ultimate/ were kept."
+echo "Uninstalled. Your settings in ~/.config/morfid/ were kept."
