@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Clicker Ultimate: auto clicker for Linux (X11 and Wayland)</title>
+<meta name="description" content="A free auto clicker for Linux that works on both X11 and Wayland. Adjustable intervals, click types, fixed positions and a global hotkey.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#0a0e1f; --navy:#1b2559; --cyan:#38bdf8; --text:#e8ecfb; --muted:#9aa6d1; --line:#26315f;
+  --font:"Avenir Next","Segoe UI","Inter","Helvetica Neue",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--text);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+.hero{position:relative;overflow:hidden;margin:32px auto 0;max-width:880px;border-radius:28px;
+  background:linear-gradient(180deg,var(--navy),var(--ink) 92%);border:1px solid var(--line);
+  padding:56px 48px 40px;cursor:crosshair;touch-action:manipulation}
+.hero-inner{position:relative;z-index:1;max-width:560px;cursor:default}
+.hero img{width:96px;height:96px;display:block;margin:0 0 24px}
+h1{font-size:clamp(2.4rem,7vw,3.8rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 16px;font-weight:800}
+.lead{font-size:1.2rem;color:#cdd5f3;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:1rem}
+.btn.primary{background:var(--cyan);color:var(--ink)}
+.btn.primary:hover{background:#7dd3fc}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--cyan)}
+.note{color:var(--muted);font-size:.9rem;margin:14px 0 0}
+.hint{position:absolute;right:24px;bottom:16px;z-index:1;color:var(--muted);font-size:.85rem;pointer-events:none}
+.ripple{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--cyan);
+  border-radius:50%;pointer-events:none;animation:ring 1.2s ease-out forwards}
+@keyframes ring{from{transform:scale(.2);opacity:.95}to{transform:scale(11);opacity:0}}
+
+section{padding:56px 0 0}
+h2{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 20px;line-height:1.2}
+p{margin:0 0 16px;max-width:66ch}
+dl{margin:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:8px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700}
+dd{margin:0;color:#cdd5f3}
+ol{padding-left:1.3em;margin:0}
+li{margin-bottom:22px;padding-left:6px}
+li strong{display:block;margin-bottom:6px}
+pre{background:#060914;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;
+  font:.88rem/1.6 var(--mono);margin:8px 0 0;color:#d6defa}
+code{font-family:var(--mono);font-size:.9em;color:#d6defa}
+.callout{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;color:#cdd5f3}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:.92rem}
+
+@media (max-width:640px){
+  .hero{margin:16px 16px 0;padding:36px 24px 56px;border-radius:22px}
+  .row{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.ripple{animation-duration:.01s}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div class="hero-inner">
+    <img src="icon-256.png" alt="Apex Clicker Ultimate icon: a mouse cursor over click ripples" width="96" height="96">
+    <h1>Apex Clicker Ultimate</h1>
+    <p class="lead">A free auto clicker for Linux that works on both X11 and Wayland.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/tact-svg/apex-clicker-ultimate/releases/latest/download/apex-clicker-ultimate-linux-x86_64.tar.gz">Download for Linux (x86_64)</a>
+      <a class="btn ghost" href="https://github.com/tact-svg/apex-clicker-ultimate">View on GitHub</a>
+    </div>
+    <p class="note">Free and open source under the MIT license.</p>
+  </div>
+  <span class="hint">Click anywhere on this panel.</span>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What it does</h2>
+    <p>Set how often to click and where, press a hotkey, and Apex Clicker Ultimate does the rest. It covers the same options as OP Auto Clicker, plus a few extras.</p>
+    <dl>
+      <div class="row"><dt>Exact intervals</dt><dd>Hours, minutes, seconds and milliseconds, with an optional random offset so clicks are not perfectly regular.</dd></div>
+      <div class="row"><dt>Any button, any click</dt><dd>Left, middle or right button. Single, double or triple clicks.</dd></div>
+      <div class="row"><dt>Duty cycle</dt><dd>Choose how long each click holds the button down, as a share of the interval.</dd></div>
+      <div class="row"><dt>Repeat control</dt><dd>Click a set number of times, or until you stop it.</dd></div>
+      <div class="row"><dt>Where to click</dt><dd>Follow the cursor, or click a fixed spot on screen with optional pixel jitter.</dd></div>
+      <div class="row"><dt>Global hotkey</dt><dd>F6 by default. Rebind it to any key, and choose toggle or hold-to-click.</dd></div>
+      <div class="row"><dt>Remembers settings</dt><dd>Your setup is saved and restored the next time you open the app.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Why it works on Wayland</h2>
+    <p>Wayland does not let apps fake clicks or listen for global hotkeys the way X11 does. Apex Clicker Ultimate works below the display server instead. It sends clicks through a virtual mouse on <code>/dev/uinput</code> and reads the hotkey straight from your keyboard device. The same code runs on GNOME, KDE, XFCE, Sway, Hyprland and others, on X11 or Wayland.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <ol>
+      <li><strong>Download and unpack</strong>
+        Get the file from the button above, then run:
+        <pre>tar xzf apex-clicker-ultimate-linux-x86_64.tar.gz</pre>
+      </li>
+      <li><strong>Allow access to input devices (one time)</strong>
+        Clicking and the hotkey need permission to use <code>/dev/uinput</code> and your keyboard. Then log out and back in.
+        <pre>sudo modprobe uinput
+echo uinput | sudo tee /etc/modules-load.d/uinput.conf
+echo 'KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' | sudo tee /etc/udev/rules.d/99-apex-clicker-uinput.rules
+sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger
+sudo usermod -aG input $USER</pre>
+      </li>
+      <li><strong>Run it</strong>
+        <pre>./apex-clicker-ultimate</pre>
+      </li>
+    </ol>
+    <p class="callout">Joining the <code>input</code> group lets any program you run read keyboard input, so only do this on a computer you trust.</p>
+    <p>Prefer to build it yourself? Install Rust, then clone the repository and run <code>./install.sh</code>. It builds the app and adds it to your application menu with its icon.</p>
+    <pre>git clone https://github.com/tact-svg/apex-clicker-ultimate.git
+cd apex-clicker-ultimate
+./install.sh</pre>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <p>Fixed-position clicking depends on how your desktop maps absolute pointers, so it can be slightly off on multi-monitor setups or with fractional scaling. Wayland does not let apps read the pointer position, so enter coordinates by hand there. Some games block virtual input devices.</p>
+  </section>
+
+  <footer>
+    Apex Clicker Ultimate is MIT licensed. <a href="https://github.com/tact-svg/apex-clicker-ultimate/issues">Report a problem</a> or <a href="https://github.com/tact-svg/apex-clicker-ultimate">read the source</a>.
+  </footer>
+</main>
+
+<script>
+(function(){
+  var hero=document.getElementById('hero');
+  function ripple(x,y){
+    var r=document.createElement('span');
+    r.className='ripple';r.style.left=x+'px';r.style.top=y+'px';
+    r.addEventListener('animationend',function(){r.remove()});
+    hero.appendChild(r);
+  }
+  hero.addEventListener('pointerdown',function(e){
+    if(e.target.closest('a'))return;
+    var b=hero.getBoundingClientRect();
+    ripple(e.clientX-b.left,e.clientY-b.top);
+  });
+  window.addEventListener('load',function(){
+    var img=hero.querySelector('img').getBoundingClientRect(),b=hero.getBoundingClientRect();
+    setTimeout(function(){ripple(img.left-b.left+img.width*0.4,img.top-b.top+img.height*0.35)},350);
+  });
+})();
+</script>
+</body>
+</html>
