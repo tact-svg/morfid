@@ -1,4 +1,4 @@
-# Apex Clicker Ultimate
+# Morfid Clicker Ultimate
 
 An OP Auto Clicker-style auto clicker for Linux, written in Rust, with a GUI.
 Works on **X11 and Wayland** because it operates below the display server:
@@ -8,7 +8,7 @@ Works on **X11 and Wayland** because it operates below the display server:
 
 ## Features
 
-| OP Auto Clicker feature | Apex Clicker Ultimate |
+| OP Auto Clicker feature | Morfid  Clicker Ultimate |
 |---|---|
 | Click interval (h / m / s / ms) | yes |
 | Random interval offset | yes (± ms) |
