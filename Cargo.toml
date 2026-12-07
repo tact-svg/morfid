@@ -3,7 +3,7 @@ name = "morfid"
 version = "0.1.0"
 edition = "2021"
 description = "Auto clicker for Linux (X11 + Wayland) with a GUI, inspired by OP Auto Clicker"
-license = "MIT"
+license = "Unlicense"
 
 [dependencies]
 eframe = "0.29"
